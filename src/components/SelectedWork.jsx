@@ -15,7 +15,7 @@ const workItems = [
     metric: '+38% App Install Conversion',
     context: 'FinTech, US/UK • 8 ad variations • 30 days • Meta/TikTok',
     image: fintechImage,
-    video: '/videos/work-fintech.mp4',
+    video: `${import.meta.env.BASE_URL}videos/work-fintech.mp4`,
     type: 'ads',
   },
   {
@@ -25,7 +25,7 @@ const workItems = [
     metric: '4.1x Paid Social ROAS',
     context: 'Beauty, US/EU • 12 creator assets • 45 days • TikTok/Reels',
     image: skincareImage,
-    video: '/videos/work-skincare.mp4',
+    video: `${import.meta.env.BASE_URL}videos/work-skincare.mp4`,
     type: 'products',
   },
   {
@@ -35,7 +35,7 @@ const workItems = [
     metric: '-29% Cost Per Qualified Lead',
     context: 'Healthcare, US • 6 patient stories • 21 days • Meta/YouTube',
     image: healthcareImage,
-    video: '/videos/work-healthcare.mp4',
+    video: `${import.meta.env.BASE_URL}videos/work-healthcare.mp4`,
     type: 'testimonials',
   },
   {
@@ -45,7 +45,7 @@ const workItems = [
     metric: '2.6x Demo Request Lift',
     context: 'B2B SaaS, Global • 10 script variations • 60 days • LinkedIn/Meta',
     image: saasImage,
-    video: '/videos/work-saas.mp4',
+    video: `${import.meta.env.BASE_URL}videos/work-saas.mp4`,
     type: 'ads',
   },
   {
@@ -55,7 +55,7 @@ const workItems = [
     metric: '1.8M Organic Views',
     context: 'Lifestyle, US/APAC • 30 UGC clips • 90 days • TikTok/Reels/Shorts',
     image: lifestyleImage,
-    video: '/videos/work-lifestyle.mp4',
+    video: `${import.meta.env.BASE_URL}videos/work-lifestyle.mp4`,
     type: 'ads',
   },
   {
@@ -65,7 +65,7 @@ const workItems = [
     metric: '$420K Attributed Revenue',
     context: 'DTC Apparel, US • 15 holiday creatives • 45 days • Meta/TikTok',
     image: dtcImage,
-    video: '/videos/work-dtc.mp4',
+    video: `${import.meta.env.BASE_URL}videos/work-dtc.mp4`,
     type: 'ads',
   },
   {
@@ -75,7 +75,7 @@ const workItems = [
     metric: '2.3M Organic Views',
     context: 'Food & Beverage • Creator handheld • Real kitchen setting',
     image: healthcareImage,
-    video: '/videos/Tasting Table.mp4',
+    video: `${import.meta.env.BASE_URL}videos/Tasting Table.mp4`,
     type: 'products',
   },
   {
@@ -85,7 +85,7 @@ const workItems = [
     metric: '4.1x Paid Social ROAS',
     context: 'Skincare • Phone-shot aesthetic • Burned-in captions',
     image: saasImage,
-    video: '/videos/Elle Early.mp4',
+    video: `${import.meta.env.BASE_URL}videos/Elle Early.mp4`,
     type: 'products',
   },
   {
@@ -95,7 +95,7 @@ const workItems = [
     metric: '180K Link Clicks',
     context: 'Fashion • Authentic fit demo • Outdoor/studio mix',
     image: fintechImage,
-    video: '/videos/Bullet Blues.mp4',
+    video: `${import.meta.env.BASE_URL}videos/Bullet Blues.mp4`,
     type: 'products',
   },
 ];
