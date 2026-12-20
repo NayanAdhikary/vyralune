@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import fintechImage from '../assets/work-fintech.jpg';
 import skincareImage from '../assets/work-skincare.jpg';
@@ -126,6 +127,7 @@ function DemoCard({ item, onOpenModal }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
+  const [videoError, setVideoError] = useState(false);
 
   const formatTime = (seconds) => {
     if (!seconds || isNaN(seconds)) return item.length;
@@ -142,6 +144,10 @@ function DemoCard({ item, onOpenModal }) {
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (video) setCurrentTime(video.currentTime);
+  };
+
+  const handleVideoError = () => {
+    setVideoError(true);
   };
 
   const handlePlay = () => {
@@ -193,25 +199,36 @@ function DemoCard({ item, onOpenModal }) {
       aria-label={`View ${item.title} demo ad`}
     >
       <div className="demo-image-wrapper">
-        <video
-          ref={videoRef}
-          src={item.video}
-          poster={item.image}
-          className="demo-image"
-          muted
-          loop
-          playsInline
-          preload="auto"
-          autoPlay
-          onLoadedMetadata={handleLoadedMetadata}
-          onTimeUpdate={handleTimeUpdate}
-          aria-label={`${item.title} campaign reel`}
-        />
-        <span className="demo-length">{formatTime(duration)}</span>
-        {duration > 0 && (
-          <span className="demo-current-time">{formatTime(currentTime)}</span>
+        {videoError ? (
+          <div className="demo-image-fallback">
+            <span className="demo-category">{item.category}</span>
+            <span className="demo-length">{item.length}</span>
+          </div>
+        ) : (
+          <>
+            <video
+              ref={videoRef}
+              src={item.video}
+              poster={item.image}
+              className="demo-image"
+              muted
+              loop
+              playsInline
+              webkitPlaysInline
+              preload="auto"
+              autoPlay
+              onLoadedMetadata={handleLoadedMetadata}
+              onTimeUpdate={handleTimeUpdate}
+              onError={handleVideoError}
+              aria-label={`${item.title} campaign reel`}
+            />
+            <span className="demo-length">{formatTime(duration)}</span>
+            {duration > 0 && (
+              <span className="demo-current-time">{formatTime(currentTime)}</span>
+            )}
+            <span className="demo-category">{item.category}</span>
+          </>
         )}
-        <span className="demo-category">{item.category}</span>
         <div className="demo-overlay" onClick={handleTogglePlay}>
           <span className="demo-play">{isPlaying ? 'Pause' : 'Play Reel'}</span>
         </div>
@@ -251,7 +268,7 @@ function DemoModal({ item, onClose, isOpen }) {
     if (e.target === e.currentTarget) onClose();
   };
 
-  return (
+  return createPortal(
     <div
       className="demo-modal-overlay"
       onClick={handleBackdropClick}
@@ -293,7 +310,8 @@ function DemoModal({ item, onClose, isOpen }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -313,7 +331,7 @@ export default function DemoAds() {
   return (
     <section
       ref={ref}
-      className={`demo-ads animate-fade-up visible`}
+      className="demo-ads"
       id="demo-ads"
       aria-labelledby="demo-ads-heading"
     >

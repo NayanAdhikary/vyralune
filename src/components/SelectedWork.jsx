@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import fintechImage from '../assets/work-fintech.jpg';
 import skincareImage from '../assets/work-skincare.jpg';
@@ -75,7 +76,7 @@ const workItems = [
     metric: '2.3M Organic Views',
     context: 'Food & Beverage • Creator handheld • Real kitchen setting',
     image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}videos/Tasting Table.mp4`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Tasting Table.mp4')}`,
     type: 'products',
   },
   {
@@ -85,7 +86,7 @@ const workItems = [
     metric: '4.1x Paid Social ROAS',
     context: 'Skincare • Phone-shot aesthetic • Burned-in captions',
     image: saasImage,
-    video: `${import.meta.env.BASE_URL}videos/Elle Early.mp4`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Elle Early.mp4')}`,
     type: 'products',
   },
   {
@@ -95,7 +96,7 @@ const workItems = [
     metric: '180K Link Clicks',
     context: 'Fashion • Authentic fit demo • Outdoor/studio mix',
     image: fintechImage,
-    video: `${import.meta.env.BASE_URL}videos/Bullet Blues.mp4`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Bullet Blues.mp4')}`,
     type: 'products',
   },
 ];
@@ -170,10 +171,15 @@ function VideoModal({ item, onClose, isOpen }) {
 
   useEffect(() => {
     if (!isOpen || !item) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const video = videoRef.current;
     if (video) {
       video.play().catch(() => {});
     }
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
   }, [isOpen, item]);
 
   if (!isOpen || !item) return null;
@@ -186,7 +192,7 @@ function VideoModal({ item, onClose, isOpen }) {
     if (e.target === e.currentTarget) onClose();
   };
 
-  return (
+  return createPortal(
     <div
       className="video-modal-overlay"
       onClick={handleBackdropClick}
@@ -206,8 +212,10 @@ function VideoModal({ item, onClose, isOpen }) {
           <video
             ref={videoRef}
             src={item.video}
+            poster={item.image}
             className="modal-video"
             controls
+            autoPlay
             playsInline
           />
         </div>
@@ -221,7 +229,8 @@ function VideoModal({ item, onClose, isOpen }) {
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
