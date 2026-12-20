@@ -2,119 +2,162 @@ import { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import fintechImage from '../assets/work-fintech.jpg';
-import skincareImage from '../assets/work-skincare.jpg';
 import healthcareImage from '../assets/work-healthcare.jpg';
 import saasImage from '../assets/work-saas.jpg';
-import lifestyleImage from '../assets/work-lifestyle.jpg';
-import dtcImage from '../assets/work-dtc.jpg';
 
 const workItems = [
   {
     id: 1,
-    title: 'FinTech Platform Launch',
-    category: 'Video Advertising',
-    metric: '+38% App Install Conversion',
-    context: 'FinTech, US/UK • 8 ad variations • 30 days • Meta/TikTok',
-    image: fintechImage,
-    video: `${import.meta.env.BASE_URL}videos/work-fintech.mp4`,
-    type: 'ads',
+    title: 'Tasting Table — Food & Bev UGC',
+    category: 'Food & Beverage',
+    metric: '2.3M Organic Views',
+    context: 'Creator handheld • Real kitchen setting • Native TikTok format',
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/tasting-table.mp4')}`,
+    type: 'products',
   },
   {
     id: 2,
-    title: 'Luxury Skincare Campaign',
-    category: 'Product Demonstrations',
+    title: 'Elle Early — Cafe UGC',
+    category: 'Food & Beverage',
     metric: '4.1x Paid Social ROAS',
-    context: 'Beauty, US/EU • 12 creator assets • 45 days • TikTok/Reels',
-    image: skincareImage,
-    video: `${import.meta.env.BASE_URL}videos/work-skincare.mp4`,
+    context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/elle-early.mp4')}`,
     type: 'products',
   },
   {
     id: 3,
-    title: 'Healthcare App Testimonials',
-    category: 'Client Testimonials',
-    metric: '-29% Cost Per Qualified Lead',
-    context: 'Healthcare, US • 6 patient stories • 21 days • Meta/YouTube',
-    image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}videos/work-healthcare.mp4`,
-    type: 'testimonials',
+    title: 'Bullet Blues — Apparel UGC',
+    category: 'Apparel & Fashion',
+    metric: '180K Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/bullet-blues.mp4')}`,
+    type: 'products',
   },
   {
     id: 4,
-    title: 'Enterprise SaaS Onboarding',
-    category: 'Video Advertising',
-    metric: '2.6x Demo Request Lift',
-    context: 'B2B SaaS, Global • 10 script variations • 60 days • LinkedIn/Meta',
-    image: saasImage,
-    video: `${import.meta.env.BASE_URL}videos/work-saas.mp4`,
-    type: 'ads',
+    title: 'Bloom Cake — Food & Bev UGC',
+    category: 'Food & Beverage',
+    metric: 'Organic Views',
+    context: 'Creator handheld • Real kitchen setting • Native TikTok format',
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/bloom-cake-demo-1.mp4')}`,
+    type: 'products',
   },
   {
     id: 5,
-    title: 'Premium Lifestyle Series',
-    category: 'Social Content Strategy',
-    metric: '1.8M Organic Views',
-    context: 'Lifestyle, US/APAC • 30 UGC clips • 90 days • TikTok/Reels/Shorts',
-    image: lifestyleImage,
-    video: `${import.meta.env.BASE_URL}videos/work-lifestyle.mp4`,
-    type: 'ads',
+    title: 'Chitrangada — Beauty UGC',
+    category: 'Beauty & Skincare',
+    metric: 'Paid Social ROAS',
+    context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
+    image: saasImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/chitrangada.mp4')}`,
+    type: 'products',
   },
   {
     id: 6,
-    title: 'DTC Holiday Campaign',
-    category: 'Video Advertising',
-    metric: '$420K Attributed Revenue',
-    context: 'DTC Apparel, US • 15 holiday creatives • 45 days • Meta/TikTok',
-    image: dtcImage,
-    video: `${import.meta.env.BASE_URL}videos/work-dtc.mp4`,
-    type: 'ads',
+    title: 'Diamond Gusset — Apparel UGC',
+    category: 'Apparel & Fashion',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/diamond-gusset.mp4')}`,
+    type: 'products',
   },
   {
     id: 7,
-    title: 'UGC Demo — Tasting Table',
-    category: 'Food & Bev UGC',
-    metric: '2.3M Organic Views',
-    context: 'Food & Beverage • Creator handheld • Real kitchen setting',
+    title: "Effie's Homemade — Food UGC",
+    category: 'Food & Beverage',
+    metric: 'Organic Views',
+    context: 'Creator handheld • Real kitchen setting • Native TikTok format',
     image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Tasting Table.mp4')}`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/effies-homemade.mp4')}`,
     type: 'products',
   },
   {
     id: 8,
-    title: 'UGC Demo — Elle Early',
-    category: 'Beauty UGC',
-    metric: '4.1x Paid Social ROAS',
-    context: 'Skincare • Phone-shot aesthetic • Burned-in captions',
-    image: saasImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Elle Early.mp4')}`,
+    title: 'Ginew — Apparel UGC',
+    category: 'Apparel & Fashion',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/ginew.mp4')}`,
     type: 'products',
   },
   {
     id: 9,
-    title: 'UGC Demo — Bullet Blues',
-    category: 'Apparel UGC',
-    metric: '180K Link Clicks',
-    context: 'Fashion • Authentic fit demo • Outdoor/studio mix',
+    title: "Morgenstern's Finest Ice Cream — Food UGC",
+    category: 'Food & Beverage',
+    metric: 'Organic Views',
+    context: 'Creator handheld • Real kitchen setting • Native TikTok format',
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/morgenstern.mp4')}`,
+    type: 'products',
+  },
+  {
+    id: 10,
+    title: 'ORIGIN® — Apparel UGC',
+    category: 'Apparel & Fashion',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
     image: fintechImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Bullet Blues.mp4')}`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/origin.mp4')}`,
+    type: 'products',
+  },
+  {
+    id: 11,
+    title: 'Round-House — Apparel UGC',
+    category: 'Apparel & Fashion',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/round-house.mp4')}`,
     type: 'products',
   },
 ];
 
 const tabs = [
   { id: 'all', label: 'All Work' },
-  { id: 'ads', label: 'UGC Ads' },
   { id: 'products', label: 'Product Demos' },
-  { id: 'testimonials', label: 'Testimonials' },
 ];
 
 function WorkCard({ item, onOpenModal }) {
   const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [videoError, setVideoError] = useState(false);
+
+  const formatTime = (seconds) => {
+    if (!seconds || isNaN(seconds)) return item.length;
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (video) setDuration(video.duration);
+  };
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (video) setCurrentTime(video.currentTime);
+  };
+
+  const handleVideoError = () => {
+    setVideoError(true);
+  };
 
   const handlePlay = () => {
     const video = videoRef.current;
     if (video) {
-      video.play().catch(() => {});
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -122,7 +165,21 @@ function WorkCard({ item, onOpenModal }) {
     const video = videoRef.current;
     if (video) {
       video.pause();
-      video.currentTime = 0;
+      setIsPlaying(false);
+    }
+  };
+
+  const handleTogglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isPlaying) {
+      video.pause();
+      setIsPlaying(false);
+    } else {
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -143,19 +200,40 @@ function WorkCard({ item, onOpenModal }) {
       aria-label={`View ${item.title} case study`}
     >
       <div className="work-image-wrapper">
-        <video
-          ref={videoRef}
-          src={item.video}
-          poster={item.image}
-          className="work-image"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={`${item.title} campaign reel`}
-        />
-        <span className="work-video-badge" aria-hidden="true">REEL</span>
-        <span className="work-type-badge" aria-hidden="true">{item.category}</span>
+        {videoError ? (
+          <div className="work-image-fallback">
+            <span className="work-type-badge" aria-hidden="true">{item.category}</span>
+            <span className="work-metric">{item.metric}</span>
+          </div>
+        ) : (
+          <>
+            <video
+              ref={videoRef}
+              src={item.video}
+              poster={item.image}
+              className="work-image"
+              muted
+              loop
+              playsInline
+              webkitPlaysInline
+              preload="auto"
+              autoPlay
+              onLoadedMetadata={handleLoadedMetadata}
+              onTimeUpdate={handleTimeUpdate}
+              onError={handleVideoError}
+              aria-label={`${item.title} campaign reel`}
+            />
+            <span className="work-video-badge" aria-hidden="true">REEL</span>
+            <span className="work-length">{formatTime(duration)}</span>
+            {duration > 0 && (
+              <span className="work-current-time">{formatTime(currentTime)}</span>
+            )}
+            <span className="work-type-badge" aria-hidden="true">{item.category}</span>
+          </>
+        )}
+        <div className="work-overlay" onClick={handleTogglePlay}>
+          <span className="work-play">{isPlaying ? 'Pause' : 'Play Reel'}</span>
+        </div>
       </div>
       <div className="work-info">
         <h3 className="work-title">{item.title}</h3>
@@ -229,7 +307,7 @@ function VideoModal({ item, onClose, isOpen }) {
           <span className="modal-category">{item.category}</span>
           <span className="modal-metric">{item.metric}</span>
           <p className="modal-context">{item.context}</p>
-          <a href="#contact" className="btn-primary modal-cta" onClick={onClose}>
+          <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary modal-cta" onClick={onClose}>
             Discuss Similar Project
           </a>
         </div>

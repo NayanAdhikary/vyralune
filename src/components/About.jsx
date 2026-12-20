@@ -8,6 +8,10 @@ export default function About() {
       <div className="container">
         <header className="section-header-wrapper">
           <h2 id="about-heading" className="section-header">About Vyralune</h2>
+          <p className="section-subheadline">
+            We combine platform-native creative strategy with a vetted global creator network to produce
+            short-form video that actually converts — app installs, demo requests, attributed revenue.
+          </p>
         </header>
         <div className="about-grid">
           <div className="about-content">
@@ -43,11 +47,8 @@ export default function About() {
             </div>
           </div>
           <div className="about-founder">
-            <div className="founder-image" aria-label="Founder portrait">
-              <div className="founder-placeholder">JD</div>
-            </div>
             <div className="founder-info">
-              <h4 className="founder-name">Jordan Davidson</h4>
+              <h4 className="founder-name">vyralune</h4>
               <p className="founder-role">Founder & Creative Director</p>
               <p className="founder-bio">
                 Former growth lead at a $200M DTC portfolio. Built and scaled UGC creative engines for 15+ brands across beauty, fintech, health, and SaaS. Obsessed with the intersection of creative strategy and platform mechanics.
@@ -59,6 +60,11 @@ export default function About() {
               </div>
             </div>
           </div>
+        </div>
+        <div className="about-cta">
+          <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary">
+            Start Your UGC Campaign
+          </a>
         </div>
       </div>
     </section>

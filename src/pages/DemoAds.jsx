@@ -2,11 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import fintechImage from '../assets/work-fintech.jpg';
-import skincareImage from '../assets/work-skincare.jpg';
 import healthcareImage from '../assets/work-healthcare.jpg';
 import saasImage from '../assets/work-saas.jpg';
-import lifestyleImage from '../assets/work-lifestyle.jpg';
-import dtcImage from '../assets/work-dtc.jpg';
 
 const demoItems = [
   {
@@ -17,18 +14,18 @@ const demoItems = [
     metric: '2.3M Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
     image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Tasting Table.mp4')}`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/tasting-table.mp4')}`,
     length: '0:15',
   },
   {
     id: 2,
-    title: 'Elle Early — Beauty UGC',
-    category: 'Beauty & Skincare',
-    type: 'beauty',
+    title: 'Elle Early — Cafe UGC',
+    category: 'Food & Beverage',
+    type: 'food-bev',
     metric: '4.1x Paid Social ROAS',
     context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
-    image: saasImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Elle Early.mp4')}`,
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/elle-early.mp4')}`,
     length: '0:30',
   },
   {
@@ -39,74 +36,96 @@ const demoItems = [
     metric: '180K Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
     image: fintechImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Bullet Blues.mp4')}`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/bullet-blues.mp4')}`,
     length: '0:22',
   },
   {
     id: 4,
-    title: 'FinTech Platform — UGC Ads',
-    category: 'FinTech',
-    type: 'fintech',
-    metric: '+38% App Install Conversion',
-    context: '8 ad variations • US/UK • Meta/TikTok • 30-day campaign',
-    image: fintechImage,
-    video: `${import.meta.env.BASE_URL}videos/work-fintech.mp4`,
+    title: 'Bloom Cake — Food & Bev UGC',
+    category: 'Food & Beverage',
+    type: 'food-bev',
+    metric: 'Organic Views',
+    context: 'Creator handheld • Real kitchen setting • Native TikTok format',
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/bloom-cake-demo-1.mp4')}`,
     length: '0:15',
   },
   {
     id: 5,
-    title: 'Luxury Skincare — Product Demo',
-    category: 'Product Demonstration',
+    title: 'Chitrangada — Beauty UGC',
+    category: 'Beauty & Skincare',
     type: 'beauty',
-    metric: '4.1x Paid Social ROAS',
-    context: '12 creator assets • US/EU • TikTok/Reels • 45 days',
-    image: skincareImage,
-    video: `${import.meta.env.BASE_URL}videos/work-skincare.mp4`,
+    metric: 'Paid Social ROAS',
+    context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
+    image: saasImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/chitrangada.mp4')}`,
     length: '0:30',
   },
   {
     id: 6,
-    title: 'Healthcare App — Patient Testimonials',
-    category: 'Healthcare',
-    type: 'healthcare',
-    metric: '-29% Cost Per Qualified Lead',
-    context: '6 patient stories • US • Meta/YouTube • 21 days',
-    image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}videos/work-healthcare.mp4`,
-    length: '0:45',
+    title: 'Diamond Gusset — Apparel UGC',
+    category: 'Apparel & Fashion',
+    type: 'apparel',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/diamond-gusset.mp4')}`,
+    length: '0:22',
   },
   {
     id: 7,
-    title: 'Enterprise SaaS — Onboarding Demo',
-    category: 'SaaS',
-    type: 'saas',
-    metric: '2.6x Demo Request Lift',
-    context: '10 script variations • Global • LinkedIn/Meta • 60 days',
-    image: saasImage,
-    video: `${import.meta.env.BASE_URL}videos/work-saas.mp4`,
-    length: '0:60',
-  },
-  {
-    id: 8,
-    title: 'DTC Holiday Campaign — UGC Ads',
-    category: 'DTC & Retail',
-    type: 'dtc',
-    metric: '$420K Attributed Revenue',
-    context: '15 holiday creatives • US • Meta/TikTok • 45 days',
-    image: dtcImage,
-    video: `${import.meta.env.BASE_URL}videos/work-dtc.mp4`,
+    title: "Effie's Homemade — Food UGC",
+    category: 'Food & Beverage',
+    type: 'food-bev',
+    metric: 'Organic Views',
+    context: 'Creator handheld • Real kitchen setting • Native TikTok format',
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/effies-homemade.mp4')}`,
     length: '0:15',
   },
   {
+    id: 8,
+    title: 'Ginew — Apparel UGC',
+    category: 'Apparel & Fashion',
+    type: 'apparel',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/ginew.mp4')}`,
+    length: '0:22',
+  },
+  {
     id: 9,
-    title: 'Lifestyle Series — Social Content',
-    category: 'Lifestyle',
-    type: 'lifestyle',
-    metric: '1.8M Organic Views',
-    context: '30 UGC clips • US/APAC • TikTok/Reels/Shorts • 90 days',
-    image: lifestyleImage,
-    video: `${import.meta.env.BASE_URL}videos/work-lifestyle.mp4`,
-    length: '0:30',
+    title: "Morgenstern's Finest Ice Cream — Food UGC",
+    category: 'Food & Beverage',
+    type: 'food-bev',
+    metric: 'Organic Views',
+    context: 'Creator handheld • Real kitchen setting • Native TikTok format',
+    image: healthcareImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/morgenstern.mp4')}`,
+    length: '0:15',
+  },
+  {
+    id: 10,
+    title: 'ORIGIN® — Apparel UGC',
+    category: 'Apparel & Fashion',
+    type: 'apparel',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/origin.mp4')}`,
+    length: '0:22',
+  },
+  {
+    id: 11,
+    title: 'Round-House — Apparel UGC',
+    category: 'Apparel & Fashion',
+    type: 'apparel',
+    metric: 'Link Clicks',
+    context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
+    image: fintechImage,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/round-house.mp4')}`,
+    length: '0:22',
   },
 ];
 
@@ -115,11 +134,6 @@ const filters = [
   { id: 'food-bev', label: 'Food & Bev' },
   { id: 'beauty', label: 'Beauty' },
   { id: 'apparel', label: 'Apparel' },
-  { id: 'fintech', label: 'FinTech' },
-  { id: 'healthcare', label: 'Healthcare' },
-  { id: 'saas', label: 'SaaS' },
-  { id: 'dtc', label: 'DTC' },
-  { id: 'lifestyle', label: 'Lifestyle' },
 ];
 
 function DemoCard({ item, onOpenModal }) {
@@ -386,7 +400,7 @@ export default function DemoAds() {
           <p style={{ fontSize: 'clamp(1rem, 2vw, 1.125rem)', color: '#666666', maxWidth: '60ch', margin: '0 auto 2rem', lineHeight: '1.7' }}>
             We script, cast, shoot, and deliver high-converting short-form video in 5–7 days.
           </p>
-          <a href="#contact" className="btn-primary">
+          <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary">
             Start Your Demo Campaign
           </a>
         </div>

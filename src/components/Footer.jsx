@@ -23,7 +23,7 @@ const socialLinks = [
       <path d="M18 11.5a4.2 4.2 0 0 0-1.6 1 8.5 8.5 0 0 1-2.9 0c.5-.4.9-.8 1.3-1.3a4.2 4.2 0 0 0-7.3 0 12 12 0 0 0 6.3 2.4 12 12 0 0 1 1.3-13.5 7.5 7.5 0 0 1 2.5 10" />
     </svg>
   )},
-  { href: 'mailto:hello@vyralune.com', label: 'Email', icon: (
+  { href: 'mailto:admin.vyralune@gmail.com', label: 'Email', icon: (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
       <polyline points="22,6 12,13 2,6" />
