@@ -16,7 +16,7 @@ const demoItems = [
     metric: '2.3M Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
     image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}videos/Tasting Table.mp4`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Tasting Table.mp4')}`,
     length: '0:15',
   },
   {
@@ -27,7 +27,7 @@ const demoItems = [
     metric: '4.1x Paid Social ROAS',
     context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
     image: saasImage,
-    video: `${import.meta.env.BASE_URL}videos/Elle Early.mp4`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Elle Early.mp4')}`,
     length: '0:30',
   },
   {
@@ -38,7 +38,7 @@ const demoItems = [
     metric: '180K Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
     image: fintechImage,
-    video: `${import.meta.env.BASE_URL}videos/Bullet Blues.mp4`,
+    video: `${import.meta.env.BASE_URL}${encodeURI('videos/Bullet Blues.mp4')}`,
     length: '0:22',
   },
   {
@@ -123,11 +123,34 @@ const filters = [
 
 function DemoCard({ item, onOpenModal }) {
   const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+
+  const formatTime = (seconds) => {
+    if (!seconds || isNaN(seconds)) return item.length;
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (video) setDuration(video.duration);
+  };
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (video) setCurrentTime(video.currentTime);
+  };
 
   const handlePlay = () => {
     const video = videoRef.current;
     if (video) {
-      video.play().catch(() => {});
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -135,7 +158,21 @@ function DemoCard({ item, onOpenModal }) {
     const video = videoRef.current;
     if (video) {
       video.pause();
-      video.currentTime = 0;
+      setIsPlaying(false);
+    }
+  };
+
+  const handleTogglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isPlaying) {
+      video.pause();
+      setIsPlaying(false);
+    } else {
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -164,13 +201,19 @@ function DemoCard({ item, onOpenModal }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          autoplay
+          onLoadedMetadata={handleLoadedMetadata}
+          onTimeUpdate={handleTimeUpdate}
           aria-label={`${item.title} campaign reel`}
         />
-        <span className="demo-length">{item.length}</span>
+        <span className="demo-length">{formatTime(duration)}</span>
+        {duration > 0 && (
+          <span className="demo-current-time">{formatTime(currentTime)}</span>
+        )}
         <span className="demo-category">{item.category}</span>
-        <div className="demo-overlay">
-          <span className="demo-play">Play Reel</span>
+        <div className="demo-overlay" onClick={handleTogglePlay}>
+          <span className="demo-play">{isPlaying ? 'Pause' : 'Play Reel'}</span>
         </div>
       </div>
       <div className="demo-info">
@@ -187,10 +230,15 @@ function DemoModal({ item, onClose, isOpen }) {
 
   useEffect(() => {
     if (!isOpen || !item) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const video = videoRef.current;
     if (video) {
       video.play().catch(() => {});
     }
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
   }, [isOpen, item]);
 
   if (!isOpen || !item) return null;
@@ -237,7 +285,7 @@ function DemoModal({ item, onClose, isOpen }) {
           <span className="demo-modal-metric">{item.metric}</span>
           <p className="demo-modal-context">{item.context}</p>
           <div className="demo-modal-actions">
-            <a href="#contact" className="btn-primary demo-modal-cta" onClick={onClose}>
+            <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary demo-modal-cta" onClick={onClose}>
               Book Similar Campaign
             </a>
           </div>
