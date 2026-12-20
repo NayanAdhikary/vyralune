@@ -823,7 +823,8 @@ textarea {
 
 .demo-length {
   position: absolute;
-  bottom: 0.75rem;
+  top: 0.75rem;
+  bottom: auto;
   right: 0.75rem;
   padding: 0.25rem 0.5rem;
   background: rgba(10, 10, 10, 0.75);
@@ -858,6 +859,7 @@ textarea {
 .demo-category {
   position: absolute;
   top: 0.75rem;
+  bottom: auto;
   left: 0.75rem;
   padding: 0.25rem 0.5rem;
   background: rgba(255, 255, 255, 0.9);
@@ -2334,6 +2336,7 @@ textarea {
 .demo-length {
   position: absolute;
   top: 0.75rem;
+  bottom: auto;
   right: 0.75rem;
   padding: 0.25rem 0.5rem;
   background: rgba(10, 10, 10, 0.75);
@@ -2348,7 +2351,8 @@ textarea {
 
 .demo-category {
   position: absolute;
-  bottom: 0.75rem;
+  top: 0.75rem;
+  bottom: auto;
   left: 0.75rem;
   padding: 0.25rem 0.5rem;
   background: rgba(255, 255, 255, 0.9);

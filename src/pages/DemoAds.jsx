@@ -202,7 +202,7 @@ function DemoCard({ item, onOpenModal }) {
           loop
           playsInline
           preload="auto"
-          autoplay
+          autoPlay
           onLoadedMetadata={handleLoadedMetadata}
           onTimeUpdate={handleTimeUpdate}
           aria-label={`${item.title} campaign reel`}
@@ -296,7 +296,7 @@ function DemoModal({ item, onClose, isOpen }) {
 }
 
 export default function DemoAds() {
-  const [ref, isVisible] = useScrollAnimation();
+  const [ref] = useScrollAnimation();
   const [activeFilter, setActiveFilter] = useState('all');
   const [modalItem, setModalItem] = useState(null);
 
@@ -311,7 +311,7 @@ export default function DemoAds() {
   return (
     <section
       ref={ref}
-      className={`demo-ads animate-fade-up ${isVisible ? 'visible' : ''} ${isVisible ? 'visible' : ''}`}
+      className={`demo-ads animate-fade-up visible`}
       id="demo-ads"
       aria-labelledby="demo-ads-heading"
     >
