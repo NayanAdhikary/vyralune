@@ -1,9 +1,13 @@
 import { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import fintechImage from '../assets/work-fintech.jpg';
-import healthcareImage from '../assets/work-healthcare.jpg';
-import saasImage from '../assets/work-saas.jpg';
+
+const base = import.meta.env.BASE_URL;
+const media = (slug) => ({
+  poster: `${base}posters/${slug}.jpg`,
+  previewVideo: `${base}videos/previews/${slug}.mp4`,
+  video: `${base}videos/${slug}.mp4`,
+});
 
 const workItems = [
   {
@@ -12,8 +16,7 @@ const workItems = [
     category: 'Food & Beverage',
     metric: '2.3M Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
-    image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/tasting-table.mp4')}`,
+    ...media('tasting-table'),
     type: 'products',
   },
   {
@@ -22,8 +25,7 @@ const workItems = [
     category: 'Food & Beverage',
     metric: '4.1x Paid Social ROAS',
     context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
-    image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/elle-early.mp4')}`,
+    ...media('elle-early'),
     type: 'products',
   },
   {
@@ -32,8 +34,7 @@ const workItems = [
     category: 'Apparel & Fashion',
     metric: '180K Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
-    image: fintechImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/bullet-blues.mp4')}`,
+    ...media('bullet-blues'),
     type: 'products',
   },
   {
@@ -42,8 +43,7 @@ const workItems = [
     category: 'Food & Beverage',
     metric: 'Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
-    image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/bloom-cake-demo-1.mp4')}`,
+    ...media('bloom-cake-demo-1'),
     type: 'products',
   },
   {
@@ -52,8 +52,7 @@ const workItems = [
     category: 'Beauty & Skincare',
     metric: 'Paid Social ROAS',
     context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
-    image: saasImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/chitrangada.mp4')}`,
+    ...media('chitrangada'),
     type: 'products',
   },
   {
@@ -62,8 +61,7 @@ const workItems = [
     category: 'Apparel & Fashion',
     metric: 'Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
-    image: fintechImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/diamond-gusset.mp4')}`,
+    ...media('diamond-gusset'),
     type: 'products',
   },
   {
@@ -72,8 +70,7 @@ const workItems = [
     category: 'Food & Beverage',
     metric: 'Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
-    image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/effies-homemade.mp4')}`,
+    ...media('effies-homemade'),
     type: 'products',
   },
   {
@@ -82,8 +79,7 @@ const workItems = [
     category: 'Apparel & Fashion',
     metric: 'Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
-    image: fintechImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/ginew.mp4')}`,
+    ...media('ginew'),
     type: 'products',
   },
   {
@@ -92,8 +88,7 @@ const workItems = [
     category: 'Food & Beverage',
     metric: 'Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
-    image: healthcareImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/morgenstern.mp4')}`,
+    ...media('morgenstern'),
     type: 'products',
   },
   {
@@ -102,8 +97,7 @@ const workItems = [
     category: 'Apparel & Fashion',
     metric: 'Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
-    image: fintechImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/origin.mp4')}`,
+    ...media('origin'),
     type: 'products',
   },
   {
@@ -112,8 +106,7 @@ const workItems = [
     category: 'Apparel & Fashion',
     metric: 'Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
-    image: fintechImage,
-    video: `${import.meta.env.BASE_URL}${encodeURI('videos/round-house.mp4')}`,
+    ...media('round-house'),
     type: 'products',
   },
 ];
@@ -209,15 +202,13 @@ function WorkCard({ item, onOpenModal }) {
           <>
             <video
               ref={videoRef}
-              src={item.video}
-              poster={item.image}
+              src={item.previewVideo}
+              poster={item.poster}
               className="work-image"
               muted
               loop
               playsInline
-              webkitPlaysInline
-              preload="auto"
-              autoPlay
+              preload="metadata"
               onLoadedMetadata={handleLoadedMetadata}
               onTimeUpdate={handleTimeUpdate}
               onError={handleVideoError}
@@ -295,7 +286,7 @@ function VideoModal({ item, onClose, isOpen }) {
           <video
             ref={videoRef}
             src={item.video}
-            poster={item.image}
+            poster={item.poster}
             className="modal-video"
             controls
             autoPlay
