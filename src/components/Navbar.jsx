@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -13,7 +14,7 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: '#work', label: 'Work' },
+    { href: '/demo-ads', label: 'Demo Ads' },
     { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -21,9 +22,9 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-inner container">
-        <a href="#" className="logo" aria-label="Vyralune Home">
+        <Link to="/" className="logo" aria-label="Vyralune Home">
           VYRALUNE
-        </a>
+        </Link>
 
         <input
           type="checkbox"
@@ -43,9 +44,9 @@ export default function Navbar() {
           <ul className="nav-list">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="nav-link" onClick={() => setMobileMenuOpen(false)}>
+                <Link to={link.href} className="nav-link" onClick={() => setMobileMenuOpen(false)}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li>
