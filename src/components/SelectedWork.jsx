@@ -175,7 +175,12 @@ function VideoModal({ item, onClose, isOpen }) {
     document.body.style.overflow = 'hidden';
     const video = videoRef.current;
     if (video) {
-      video.play().catch(() => {});
+      video.muted = false;
+      video.volume = 1;
+      video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
     }
     return () => {
       document.body.style.overflow = prevOverflow;
