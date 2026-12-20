@@ -271,8 +271,10 @@ function DemoModal({ item, onClose, isOpen }) {
           <video
             ref={videoRef}
             src={item.video}
+            poster={item.image}
             className="demo-modal-video"
             controls
+            autoPlay
             playsInline
           />
         </div>
