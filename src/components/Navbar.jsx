@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,15 +16,16 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/demo-ads', label: 'Demo Ads' },
-    { href: '#services', label: 'Services' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/about', label: 'About' },
+    { href: '/services', label: 'Services' },
+    { href: '/contact', label: 'Contact' },
   ];
 
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-inner container">
         <Link to="/" className="logo" aria-label="Vyralune Home">
-          VYRALUNE
+          <BrandLogo size="md" />
         </Link>
 
         <input

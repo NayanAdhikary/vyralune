@@ -1,3 +1,5 @@
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
@@ -314,7 +316,7 @@ function DemoModal({ item, onClose, isOpen }) {
           <span className="demo-modal-metric">{item.metric}</span>
           <p className="demo-modal-context">{item.context}</p>
           <div className="demo-modal-actions">
-            <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary demo-modal-cta" onClick={onClose}>
+            <a href={`${import.meta.env.BASE_URL}contact`} className="btn-primary demo-modal-cta" onClick={onClose}>
               Book Similar Campaign
             </a>
           </div>
@@ -325,7 +327,19 @@ function DemoModal({ item, onClose, isOpen }) {
   );
 }
 
-export default function DemoAds() {
+export default function DemoAdsPage() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <DemoAdsSection />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+function DemoAdsSection() {
   const [ref] = useScrollAnimation();
   const [activeFilter, setActiveFilter] = useState('all');
   const [modalItem, setModalItem] = useState(null);
@@ -391,7 +405,7 @@ export default function DemoAds() {
           <p style={{ fontSize: 'clamp(1rem, 2vw, 1.125rem)', color: '#666666', maxWidth: '60ch', margin: '0 auto 2rem', lineHeight: '1.7' }}>
             We script, cast, shoot, and deliver high-converting short-form video in 5–7 days.
           </p>
-          <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary">
+          <a href={`${import.meta.env.BASE_URL}contact`} className="btn-primary">
             Start Your Demo Campaign
           </a>
         </div>

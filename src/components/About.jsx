@@ -62,7 +62,7 @@ export default function About() {
           </div>
         </div>
         <div className="about-cta">
-          <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary">
+          <a href={`${import.meta.env.BASE_URL}contact`} className="btn-primary">
             Start Your UGC Campaign
           </a>
         </div>

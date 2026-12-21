@@ -1,3 +1,5 @@
+import BrandLogo from './BrandLogo';
+
 const socialLinks = [
   { href: 'https://instagram.com/vyralune', label: 'Instagram', icon: (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -38,7 +40,7 @@ export default function Footer() {
         <div className="footer-content">
           <div className="footer-brand">
             <a href="#" className="footer-logo" aria-label="Vyralune Home">
-              VYRALUNE
+              <BrandLogo size="sm" />
             </a>
             <p className="footer-copyright">
               © 2026 VYRALUNE. All rights reserved.

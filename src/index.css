@@ -182,6 +182,44 @@ textarea {
   opacity: 0.7;
 }
 
+.logo img {
+  display: block;
+  width: auto;
+  height: 34px;
+  object-fit: contain;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--black);
+}
+
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.logo:hover .brand-mark,
+.footer-logo:hover .brand-mark {
+  transform: scale(1.06);
+}
+
+.brand-wordmark {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.brand-lockup--sm .brand-wordmark {
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+}
+
 .menu-toggle {
   display: none;
 }
@@ -1751,6 +1789,13 @@ textarea {
 
 .footer-logo:hover {
   opacity: 0.7;
+}
+
+.footer-logo img {
+  display: block;
+  width: auto;
+  height: 30px;
+  object-fit: contain;
 }
 
 .footer-copyright {
